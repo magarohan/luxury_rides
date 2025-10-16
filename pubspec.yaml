@@ -1,0 +1,66 @@
+name: luxury_rides
+description: "A new Flutter project."
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/background.jpg
+    - assets/images/background2.jpg
+    - assets/images/logo.png
+    - assets/images/map.png
+    - assets/images/cancel_ride.png
+
+    - assets/icons/basic.png
+    - assets/icons/calendar.png
+    - assets/icons/cancelled.png
+    - assets/icons/car.png
+    - assets/icons/cash.png
+    - assets/icons/document.png
+    - assets/icons/emergency.png
+    - assets/icons/from.png
+    - assets/icons/gift.png
+    - assets/icons/Gmail.png
+    - assets/icons/help.png
+    - assets/icons/location.png
+    - assets/icons/logout.png
+    - assets/icons/manual.png
+    - assets/icons/mybooking.png
+    - assets/icons/name.png
+    - assets/icons/notification.png
+    - assets/icons/paid.png
+    - assets/icons/payment.png
+    - assets/icons/performance.png
+    - assets/icons/phone.png
+    - assets/icons/pin.png
+    - assets/icons/privacy.png
+    - assets/icons/profile.png
+    - assets/icons/review.png
+    - assets/icons/ride.png
+    - assets/icons/settings.png
+    - assets/icons/tier.png
+    - assets/icons/to.png
+
+  fonts:
+    - family: InriaSerif
+      fonts:
+        - asset: assets/fonts/InriaSerif-Regular.ttf
+        - asset: assets/fonts/InriaSerif-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/InriaSerif-Italic.ttf
+          style: italic
