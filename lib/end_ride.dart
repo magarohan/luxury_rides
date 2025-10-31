@@ -521,8 +521,14 @@ class _EndRidePageState
                           child: TextButton(
                             style: TextButton.styleFrom(),
                             onPressed: () {
-                              Navigator.pop(
+                              Navigator.push(
                                 context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (
+                                        context,
+                                      ) => const HomePage(),
+                                ),
                               );
                             },
                             child: Text(

@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:luxury_rides/documents.dart';
 import 'package:luxury_rides/edit_profile.dart';
+import 'package:luxury_rides/help.dart';
+import 'package:luxury_rides/notifications.dart';
+import 'package:luxury_rides/payments.dart';
+import 'package:luxury_rides/privacy_policy.dart';
+import 'package:luxury_rides/review.dart';
+import 'package:luxury_rides/ride_history.dart';
+import 'package:luxury_rides/settings.dart';
 
 class ProfileScreen
     extends
@@ -60,111 +68,79 @@ class _ProfileScreenState
                         ),
                       ),
                       SizedBox(
-                        width: 12.w,
+                        width: 10.w,
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Row(
-                            children: [
-                              Text(
-                                "Basic",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16.sp,
-                                  fontFamily: 'inter',
-                                  fontWeight: FontWeight.w600,
+                          Text(
+                            "John Doe",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16.sp,
+                              fontFamily: 'inter',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            'Hi! I am this..',
+                            style: TextStyle(
+                              color: const Color(
+                                0xFFB3B3B3,
+                              ),
+                              fontFamily: 'inter',
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (
+                                        context,
+                                      ) => const EditProfilePage(),
                                 ),
+                              );
+                            },
+                            child: Text(
+                              'Edit Profile',
+                              style: TextStyle(
+                                color: const Color(
+                                  0xFFB3B3B3,
+                                ),
+                                fontFamily: 'inter',
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w400,
                               ),
-                              SizedBox(
-                                width: 6.w,
-                              ),
-                              Image.asset(
-                                'assets/icons/basic.png',
-                                height: 20.h,
-                                width: 20.w,
-                              ),
-                            ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.star,
+                            color: const Color(
+                              0xFFD3A242,
+                            ),
+                            size: 18.sp,
                           ),
                           SizedBox(
-                            height: 4.h,
+                            width: 4.w,
                           ),
-                          SizedBox(
-                            width:
-                                MediaQuery.of(
-                                  context,
-                                ).size.width *
-                                0.7,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Hi! I am this..',
-                                      style: TextStyle(
-                                        color: const Color(
-                                          0xFFB3B3B3,
-                                        ),
-                                        fontFamily: 'inter',
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder:
-                                                (
-                                                  context,
-                                                ) => EditProfilePage(),
-                                          ),
-                                        );
-                                      },
-                                      child: Text(
-                                        'Edit Profile',
-                                        style: TextStyle(
-                                          color: const Color(
-                                            0xFFB3B3B3,
-                                          ),
-                                          fontFamily: 'inter',
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.star,
-                                      color: const Color(
-                                        0xFFD3A242,
-                                      ),
-                                      size: 18.sp,
-                                    ),
-                                    SizedBox(
-                                      width: 4.w,
-                                    ),
-                                    Text(
-                                      '4.8',
-                                      style: TextStyle(
-                                        color: const Color(
-                                          0xFFB3B3B3,
-                                        ),
-                                        fontFamily: 'inter',
-                                        fontSize: 16.sp,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                          Text(
+                            '4.8',
+                            style: TextStyle(
+                              color: const Color(
+                                0xFFB3B3B3,
+                              ),
+                              fontFamily: 'inter',
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],
@@ -174,67 +150,154 @@ class _ProfileScreenState
                 ),
               ],
             ),
-
-            // Menu Items
-            _menuItem(
-              'assets/icons/document.png',
-              'Documents',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/review.png',
-              'Review',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/notification.png',
-              'Notifications',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/payment.png',
-              'Payment Statements',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/ride.png',
-              'Ride History',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/settings.png',
-              'Settings',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/privacy.png',
-              'Privacy Policy',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/help.png',
-              'Help',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/emergency.png',
-              'Emergency Contacts',
-              null,
-              Colors.white,
-            ),
-            _menuItem(
-              'assets/icons/logout.png',
-              'Logout',
-              null,
-              Colors.red,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+              ),
+              child: Column(
+                children: [
+                  _menuItem(
+                    'assets/icons/document.png',
+                    'Documents',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const DocumentsPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/review.png',
+                    'Review',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const ReviewPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/notification.png',
+                    'Notifications',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const NotificationsPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/payment.png',
+                    'Payment Statements',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const PaymentStatementsPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/ride.png',
+                    'Ride History',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const RideHistoryPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/settings.png',
+                    'Settings',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const SettingsPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/privacy.png',
+                    'Privacy Policy',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const PrivacyPolicyPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/help.png',
+                    'Help',
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (
+                                context,
+                              ) => const HelpPage(),
+                        ),
+                      );
+                    },
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/emergency.png',
+                    'Emergency Contacts',
+                    () {},
+                    Colors.white,
+                  ),
+                  _menuItem(
+                    'assets/icons/logout.png',
+                    'Logout',
+                    () {},
+                    Colors.red,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -248,13 +311,11 @@ class _ProfileScreenState
     icon,
     String
     title,
-    String?
-    route,
-    Color
-    itemColor, {
-    VoidCallback?
+    VoidCallback
     onTap,
-  }) {
+    Color
+    itemColor,
+  ) {
     return ListTile(
       leading: Image.asset(
         icon,
@@ -283,15 +344,7 @@ class _ProfileScreenState
         size: 16,
       ),
       contentPadding: EdgeInsets.zero,
-      onTap:
-          onTap ??
-          (route !=
-                  null
-              ? () => Navigator.pushNamed(
-                  context,
-                  route,
-                )
-              : null),
+      onTap: onTap,
     );
   }
 }
